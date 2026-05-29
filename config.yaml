@@ -1,0 +1,70 @@
+# Xray图片识别工具配置文件
+
+# 图像配置
+image:
+  original_height: 4525
+  original_width: 2108
+  target_height: 1024
+  target_width: 512
+  channels: 1
+  
+# 零部件检测配置
+component_detection:
+  model_type: "yolov8n"
+  classes:
+    - "主板"
+    - "电池"
+    - "摄像头"
+    - "尾插小板"
+  confidence_threshold: 0.5
+  nms_threshold: 0.5
+  
+# 异常检测配置
+anomaly_detection:
+  model_type: "padim"
+  backbone: "resnet18"
+  patch_size: 64
+  stride: 32
+  anomaly_types:
+    - "屏蔽罩缺失"
+    - "电池异常"
+    - "外壳异常"
+    - "主板异常"
+    - "螺丝缺失"
+  confidence_threshold: 0.5
+  
+# 训练配置
+training:
+  batch_size: 8
+  learning_rate: 0.001
+  epochs: 100
+  early_stopping_patience: 10
+  num_workers: 4
+  
+# 数据配置
+data:
+  train_dir: "data/train"
+  test_dir: "data/test"
+  annotation_dir: "data/annotations"
+  model_dir: "models"
+  cache_dir: "cache"
+  history_dir: "history"
+  
+# 推理配置
+inference:
+  device: "cpu"
+  num_workers: 2
+  batch_size: 1
+  
+# Web界面配置
+web:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  max_concurrent_tasks: 4
+  
+# 下载配置
+download:
+  timeout: 30
+  max_retries: 3
+  chunk_size: 8192
